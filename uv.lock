@@ -65,7 +65,7 @@ requires-dist = [
     { name = "pyqt6", specifier = ">=6.7" },
     { name = "scikit-learn", specifier = ">=1.6" },
     { name = "scipy", specifier = ">=1.14" },
-    { name = "vtracer", specifier = ">=0.6.11" },
+    { name = "vtracer", specifier = ">=0.6.11,<0.7" },
 ]
 
 [package.metadata.requires-dev]

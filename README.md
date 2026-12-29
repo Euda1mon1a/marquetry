@@ -19,9 +19,14 @@ uv tool install marquetry-svg
 or `pipx install marquetry-svg`. The package is `marquetry-svg` because `marquetry` on PyPI is
 an unrelated project; the command it installs is `marquetry`.
 
-Requirements: Python 3.12 or newer. Everything else (Pillow, NumPy, SciPy, scikit-learn,
-vtracer, PyQt6) installs from PyPI wheels; there is nothing to install with Homebrew. Tested on
-macOS on Apple silicon.
+If an existing install fails with `convert_image_to_svg_py`, run
+`uv tool install marquetry-svg@latest` and check `marquetry --version`.
+Version 0.1.1 selects a compatible tracer when installed from PyPI.
+
+Use Python 3.12 or newer. On Apple silicon, you can also install the
+[Homebrew formula](https://github.com/Euda1mon1a/homebrew-tap) with
+`brew install euda1mon1a/tap/marquetry`. Choose one installation method so
+your shell finds the intended command.
 
 ## Use it
 
@@ -155,10 +160,21 @@ finalize. The choices that matter:
 - Only tested on macOS. vtracer and PyQt6 publish wheels for Linux and Windows, but nobody has
   run Marquetry there.
 
+## Checking a release
+
+Run `uv run --locked pytest -q` to test the project environment. Also test
+the built wheel with a fresh dependency resolution. A lockfile can hide a
+change to the tracer that breaks new installs.
+
+```sh
+uv build --wheel --out-dir dist
+bash tests/check-wheel.sh dist/marquetry_svg-0.1.1-py3-none-any.whl 3.12
+bash tests/check-wheel.sh dist/marquetry_svg-0.1.1-py3-none-any.whl 3.14
+```
+
 ## Related
 
-- [ObjectHealer](https://github.com/Euda1mon1a/object-healer): drag-and-drop mesh repair for 3D
-  printing.
+- [Fettle](https://github.com/Euda1mon1a/object-healer) inspects and repairs meshes for 3D printing.
 - [Splinter](https://github.com/Euda1mon1a/splinter): splits a single 3D mesh into printable
   parts.
 
